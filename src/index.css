@@ -1,0 +1,61 @@
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 300 700; font-display: swap; src: url('../fonts/cormorant.woff2') format('woff2'); }
+@font-face { font-family: 'Karla'; font-weight: 300 700; font-display: swap; src: url('../fonts/karla.woff2') format('woff2'); }
+
+/* The same colours as the app's ui/theme/Palette.kt. Change both together. */
+:root { --bg: #E8E4D8; --surface: #F1EDE3; --ink: #2E3D43; --soft: #55666B; --primary: #3F6670; --on: #FFFFFF; --container: #CFDEDD; --outline: #93A3A5; --show-light: block; --show-dark: none; color-scheme: light;
+  --head: 'Cormorant Garamond', Georgia, serif; --body: 'Karla', system-ui, sans-serif; }
+:root[data-theme='dark'] { --bg: #111A20; --surface: #19252C; --ink: #DCE4E3; --soft: #A9B9BC; --primary: #9DBFC4; --on: #0B2A30; --container: #27454C; --outline: #61767B; --show-light: none; --show-dark: block; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bg: #111A20; --surface: #19252C; --ink: #DCE4E3; --soft: #A9B9BC; --primary: #9DBFC4; --on: #0B2A30; --container: #27454C; --outline: #61767B; --show-light: none; --show-dark: block; color-scheme: dark; } }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.05rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2 { margin: 0; font-family: var(--head); font-weight: 500; line-height: 1.1; }
+p { margin: 0; }
+a { color: var(--primary); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.play { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--primary); color: var(--on); font: 700 1rem var(--body); text-decoration: none; }
+.theme { width: 44px; height: 44px; border: 1px solid var(--outline); border-radius: 50%; background: transparent; color: inherit; font-size: 1.3rem; cursor: pointer; }
+.small { font-size: 0.9rem; opacity: 0.75; }
+footer { max-width: 70rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; text-align: center; font-size: 0.9rem; color: var(--soft); }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+
+.prose { max-width: 42rem; margin: 0 auto; padding: 1.25rem; }
+.prose header { display: flex; align-items: center; justify-content: space-between; font: 500 1.5rem var(--head); }
+.prose header a { text-decoration: none; }
+.prose article { margin-top: 1.5rem; padding: 2rem 1.5rem; border-radius: 18px; background: var(--surface); color: var(--ink); }
+.prose h2 { margin-top: 2rem; font-size: 1.5rem; }
+.prose article p { margin-top: 0.75rem; }
+.prose .lede { font-size: 1.15rem; color: var(--soft); }
+
+/* ---- Home ---- */
+:root { --sky-top: #95ADB1; --sky-low: #E8E0CC; --water: #A9B8BA; --disc: #FBF1D8; }
+
+.sea {
+  position: relative; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center;
+  min-height: 100svh; padding: 8svh 1.5rem 5svh; text-align: center; color: var(--ink);
+  background: linear-gradient(var(--sky-top), var(--sky-low) 66%, var(--water));
+}
+.corner { position: absolute; right: 1rem; top: 1rem; }
+.sea h1 { font-size: clamp(3rem, 9vw, 5.5rem); letter-spacing: 0.04em; }
+.sun {
+  align-self: center; width: min(46vw, 34svh); aspect-ratio: 1; border-radius: 50%;
+  background: var(--disc); box-shadow: 0 0 90px 20px color-mix(in srgb, var(--disc) 45%, transparent);
+  transform: scale(0.8);
+}
+.breath { position: relative; height: 2em; width: 100%; font-size: 1.4rem; font-style: italic; }
+.breath span { position: absolute; inset: 0; }
+.breath .out { opacity: 0; }
+.below { display: grid; gap: 1.2rem; justify-items: center; font-family: var(--head); font-size: 1.6rem; }
+
+/* Four seconds in, six out, like the app. Still for anyone who asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .sun { animation: sun 10s infinite; }
+  .breath .in { animation: in 10s infinite; }
+  .breath .out { animation: out 10s infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .breath { visibility: hidden; } }
+@keyframes sun { 0%, 100% { transform: scale(0.62); animation-timing-function: ease-in-out; } 40% { transform: scale(1); animation-timing-function: ease-in-out; } }
+@keyframes in { 0% { opacity: 0; } 8%, 32% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes out { 0%, 40% { opacity: 0; } 48%, 92% { opacity: 1; } 100% { opacity: 0; } }
+:root[data-theme='dark'] { --sky-top: #0B1217; --sky-low: #2A3D48; --water: #0E171D; --disc: #DDE7EA; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --sky-top: #0B1217; --sky-low: #2A3D48; --water: #0E171D; --disc: #DDE7EA; } }
