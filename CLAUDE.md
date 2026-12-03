@@ -4,7 +4,8 @@ The website for **Pomalo**. The app is `../pomalo`. Vite, React and vite-react-s
 
 ## The design
 
-One screen: a sun over still water that swells for 4 s and sinks for 6 s, with "breathe in / out". All CSS, no images. Hyper minimal: resist adding sections.
+One screen: the app's breathing ring (`ui/theme/BreathScene.kt`, a hairline ring with fading echoes) that swells for 4 s and sinks for 6 s, with "breathe in / out". All CSS, no images. Below it, one short list of what the app has (`WHAT` in `src/pages/Home.jsx`), drawn like the app's menu.
+Hyper minimal: resist adding more. Keep that list true to the app: only features that exist there.
 
 Light and dark follow the system until the visitor presses ◐ (stored as `theme` in `localStorage`; a
 script in `index.html` applies it before the first paint). Fonts: Cormorant Garamond and Karla.
@@ -28,9 +29,11 @@ source ~/.nvm/nvm.sh && npm ci && npm run build   # the only gate
 The price ($2.99), the copy, the icon, and the terms (an unreviewed draft). The Play link 404s until the
 app is listed. There are no app screenshots yet.
 
-## Publishing (not done)
+## Publishing
 
 The repo is `Forge-Tech-Code/pomalo-web` on GitHub, and it is **public**. Commit messages carry no
-`Co-Authored-By` or session trailers. No domain and no deploy workflow yet. When a domain is chosen:
-copy `deploy.yml` from `booknook-dot-lol`, add `public/CNAME`, a sitemap and `404.html`, set `site.url`,
-and add an Open Graph image.
+`Co-Authored-By` or session trailers. The domain is **pomalo.lifestyle** (`public/CNAME`, `site.url`).
+`.github/workflows/deploy.yml` (copied from `booknook-dot-lol`) builds and deploys to GitHub Pages on every
+push to `main`. `public/sitemap.xml` is hand-written: a new page needs a line there too. `public/og.png` is a
+1200x630 shot of the hero from `npm run preview`, light, with reduced motion on so the ring is in the app's still pose;
+reshoot it when the hero or price changes.

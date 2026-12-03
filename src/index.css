@@ -28,34 +28,49 @@ footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5re
 .prose .lede { font-size: 1.15rem; color: var(--soft); }
 
 /* ---- Home ---- */
-:root { --sky-top: #95ADB1; --sky-low: #E8E0CC; --water: #A9B8BA; --disc: #FBF1D8; }
-
 .sea {
   position: relative; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center;
-  min-height: 100svh; padding: 8svh 1.5rem 5svh; text-align: center; color: var(--ink);
-  background: linear-gradient(var(--sky-top), var(--sky-low) 66%, var(--water));
+  min-height: 100svh; padding: 8svh 1.5rem 5svh; text-align: center;
 }
 .corner { position: absolute; right: 1rem; top: 1rem; }
 .sea h1 { font-size: clamp(3rem, 9vw, 5.5rem); letter-spacing: 0.04em; }
-.sun {
-  align-self: center; width: min(46vw, 34svh); aspect-ratio: 1; border-radius: 50%;
-  background: var(--disc); box-shadow: 0 0 90px 20px color-mix(in srgb, var(--disc) 45%, transparent);
-  transform: scale(0.8);
-}
-.breath { position: relative; height: 2em; width: 100%; font-size: 1.4rem; font-style: italic; }
+.breath { position: relative; height: 2em; width: 100%; font-size: 1.4rem; font-style: italic; color: var(--soft); }
 .breath span { position: absolute; inset: 0; }
 .breath .out { opacity: 0; }
 .below { display: grid; gap: 1.2rem; justify-items: center; font-family: var(--head); font-size: 1.6rem; }
 
+/* Under the fold: the app's menu, a hairline running down through small circles. */
+.what { max-width: 32rem; margin: 0 auto; padding: 14svh 1.5rem 4rem; }
+.what ul { display: grid; gap: 3.5rem; margin: 0; padding: 0; list-style: none; }
+.what li { position: relative; padding-left: 4rem; }
+.what li::before { content: ''; position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border: 1.2px solid var(--primary); border-radius: 50%; background: var(--bg); }
+.what li:not(:last-child)::after { content: ''; position: absolute; left: 1.1rem; top: 2.2rem; bottom: -3.5rem; border-left: 1px solid var(--outline); opacity: 0.6; }
+.what h2 { font-size: 1.9rem; font-weight: 400; line-height: 2.2rem; }
+.what li p { margin-top: 0.4rem; color: var(--soft); }
+.quiet { margin-top: 5rem; text-align: center; font: italic 400 1.4rem var(--head); color: var(--soft); }
+
+/* The app's BreathScene: one hairline ring that swells and sinks, fainter echoes behind it (ui/theme/BreathScene.kt).
+   Radii are the app's, in a 100-unit box: the ring goes 12 -> 28, echo k sits 5k beyond it at full breath. */
+.ring { align-self: center; width: min(80vw, 52svh); overflow: visible; fill: none; stroke: var(--primary); }
+.ring circle { vector-effect: non-scaling-stroke; stroke-width: 1.2px; transform-box: fill-box; transform-origin: center; transform: scale(var(--mid)); }
+.ring .fill { fill: var(--primary); fill-opacity: 0.06; stroke: none; }
+.ring .e1 { stroke-opacity: 0.3; }
+.ring .e2 { stroke-opacity: 0.15; }
+.ring .e3 { stroke-opacity: 0.1; }
+.ring .main { stroke-opacity: 0.9; }
+/* --to: radius at full breath / 12; --mid: at half breath, the app's still pose. */
+.ring .fill, .ring .main { --to: 2.333; --mid: 1.667; }
+.ring .e1 { --to: 2.75; --mid: 1.875; }
+.ring .e2 { --to: 3.167; --mid: 2.083; }
+.ring .e3 { --to: 3.583; --mid: 2.292; }
+
 /* Four seconds in, six out, like the app. Still for anyone who asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .sun { animation: sun 10s infinite; }
+  .ring circle { animation: ring 10s infinite; }
   .breath .in { animation: in 10s infinite; }
   .breath .out { animation: out 10s infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .breath { visibility: hidden; } }
-@keyframes sun { 0%, 100% { transform: scale(0.62); animation-timing-function: ease-in-out; } 40% { transform: scale(1); animation-timing-function: ease-in-out; } }
+@keyframes ring { 0%, 100% { transform: scale(1); animation-timing-function: ease-in-out; } 40% { transform: scale(var(--to)); animation-timing-function: ease-in-out; } }
 @keyframes in { 0% { opacity: 0; } 8%, 32% { opacity: 1; } 40%, 100% { opacity: 0; } }
 @keyframes out { 0%, 40% { opacity: 0; } 48%, 92% { opacity: 1; } 100% { opacity: 0; } }
-:root[data-theme='dark'] { --sky-top: #0B1217; --sky-low: #2A3D48; --water: #0E171D; --disc: #DDE7EA; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --sky-top: #0B1217; --sky-low: #2A3D48; --water: #0E171D; --disc: #DDE7EA; } }

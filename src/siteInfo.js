@@ -1,8 +1,7 @@
 /** Facts about the app and the site. See CLAUDE.md → What is placeholder. */
 export const site = {
   name: 'Pomalo',
-  // Empty until a domain is chosen; canonical and Open Graph URLs are left out meanwhile.
-  url: '',
+  url: 'https://pomalo.lifestyle/',
   // Fixed by the app's applicationId. It 404s until the listing is live.
   playUrl: 'https://play.google.com/store/apps/details?id=dev.forgetech.pomalo',
   price: '$2.99', // placeholder
